@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rifky Jonathan Tambuwun — Galaxy Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Orbitron:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #020510;
+      --bg-card: rgba(7, 17, 42, 0.78);
+      --bg-card-solid: rgba(9, 21, 52, 0.9);
+      --border-glow: rgba(56, 189, 248, 0.35);
+      --border-bright: rgba(96, 165, 250, 0.65);
+      --primary-blue: #38bdf8;
+      --royal-blue: #2563eb;
+      --deep-indigo: #1d4ed8;
+      --cyan-glow: #67e8f9;
+      --text-main: #f8fafc;
+      --text-body: #e2e8f0;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.75;
+    }
+
+    /* Fullscreen Realistic Galaxy Canvas */
+    #galaxy-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Ambient Nebula Glow Layers */
+    .nebula-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(29, 78, 216, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 82% 75%, rgba(14, 165, 233, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(30, 58, 138, 0.18) 0%, transparent 65%);
+      animation: nebulaPulse 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes nebulaPulse {
+      0% { opacity: 0.75; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    /* Warp Flash Overlay on Page Switch */
+    #warp-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(103, 232, 249, 0.35), rgba(2, 5, 16, 0.92));
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    #warp-overlay.active {
+      opacity: 1;
+    }
+
+    /* Navigation Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(3, 9, 26, 0.82);
+      border-bottom: 1px solid var(--border-glow);
+      box-shadow: 0 8px 32px rgba(2, 6, 23, 0.75);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      color: var(--text-main);
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+    }
+
+    .brand-orb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #38bdf8 55%, #1d4ed8 100%);
+      box-shadow: 0 0 12px #38bdf8, 0 0 24px #2563eb;
+      animation: orbSpin 4s linear infinite;
+    }
+
+    @keyframes orbSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.18); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: rgba(15, 31, 71, 0.65);
+      color: var(--text-body);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.28s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--primary-blue);
+      background: rgba(37, 99, 235, 0.35);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      border-color: var(--cyan-glow);
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.55);
+    }
+
+    .galaxy-controls {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .fx-btn {
+      background: rgba(7, 17, 42, 0.85);
+      color: var(--cyan-glow);
+      border: 1px solid rgba(103, 232, 249, 0.4);
+      padding: 0.42rem 0.78rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .fx-btn:hover, .fx-btn.active {
+      background: rgba(14, 165, 233, 0.3);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+      color: #fff;
+    }
+
+    /* Main Container & Pages */
+    main {
+      position: relative;
+      z-index: 10;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.2rem 1.25rem 4.5rem;
+    }
+
+    .page-section {
+      display: none;
+      animation: pageReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes pageReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    /* High-Readability Glassmorphism Cards */
+    .cosmos-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glow);
+      border-radius: 22px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow:
+        0 18px 45px rgba(1, 4, 16, 0.8),
+        inset 0 1px 0 rgba(186, 230, 253, 0.16);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .cosmos-card:hover {
+      border-color: var(--border-bright);
+      box-shadow:
+        0 22px 55px rgba(2, 8, 28, 0.9),
+        0 0 28px rgba(56, 189, 248, 0.22);
+    }
+
+    .cosmos-card::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, transparent 0%, rgba(56, 189, 248, 0.08) 25%, transparent 50%);
+      animation: cardHalo 16s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes cardHalo {
+      to { transform: rotate(360deg); }
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 12px rgba(56, 189, 248, 0.45);
+    }
+
+    .section-title .badge-star {
+      color: var(--primary-blue);
+      font-size: 1.2rem;
+      animation: twinkleStar 2.4s ease-in-out infinite;
+    }
+
+    @keyframes twinkleStar {
+      0%, 100% { opacity: 0.5; transform: scale(0.9) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.2) rotate(25deg); }
+    }
+
+    /* PAGE 1: Hero & Orbital Profile */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .orbit-avatar-wrapper {
+      position: relative;
+      width: 245px;
+      height: 245px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(56, 189, 248, 0.55);
+      pointer-events: none;
+    }
+
+    .orbit-ring.ring-1 {
+      inset: 0;
+      animation: spinClockwise 14s linear infinite;
+    }
+
+    .orbit-ring.ring-2 {
+      inset: 12px;
+      border-style: solid;
+      border-color: rgba(96, 165, 250, 0.35) transparent rgba(103, 232, 249, 0.7) transparent;
+      animation: spinCounter 10s linear infinite;
+    }
+
+    .orbit-planet {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      margin-left: -6px;
+      border-radius: 50%;
+      background: #67e8f9;
+      box-shadow: 0 0 12px #38bdf8, 0 0 22px #2563eb;
+    }
+
+    @keyframes spinClockwise {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinCounter {
+      to { transform: rotate(-360deg); }
+    }
+
+    .profile-photo {
+      width: 192px;
+      height: 192px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 3px solid #38bdf8;
+      box-shadow: 0 0 30px rgba(37, 99, 235, 0.75), 0 0 60px rgba(56, 189, 248, 0.35);
+      position: relative;
+      z-index: 2;
+      animation: floatAvatar 5s ease-in-out infinite;
+    }
+
+    @keyframes floatAvatar {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(29, 78, 216, 0.45);
+      border: 1px solid rgba(103, 232, 249, 0.45);
+      color: var(--cyan-glow);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 22px rgba(56, 189, 248, 0.5);
+    }
+
+    .bio-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .bio-item {
+      background: rgba(11, 26, 64, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      padding: 0.65rem 1rem;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    @media (max-width: 780px) {
+      .bio-item {
+        justify-content: center;
+      }
+    }
+
+    .bio-label {
+      color: var(--primary-blue);
+      font-weight: 700;
+    }
+
+    /* Readable About Text */
+    .about-prose p {
+      color: var(--text-body);
+      font-size: 1.03rem;
+      line-height: 1.85;
+      margin-bottom: 1.15rem;
+      text-align: justify;
+      background: rgba(4, 11, 29, 0.55);
+      padding: 1.1rem 1.3rem;
+      border-radius: 14px;
+      border-left: 3px solid var(--primary-blue);
+    }
+
+    .about-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Scripture Cards */
+    .verse-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .verse-card {
+      background: linear-gradient(145deg, rgba(12, 30, 74, 0.88), rgba(6, 15, 38, 0.92));
+      border: 1px solid rgba(103, 232, 249, 0.38);
+      border-radius: 16px;
+      padding: 1.4rem 1.5rem;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .verse-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--cyan-glow);
+    }
+
+    .verse-ref {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--cyan-glow);
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .verse-text {
+      color: #f1f5f9;
+      font-size: 0.98rem;
+      font-style: italic;
+      line-height: 1.75;
+    }
+
+    /* PAGE 2: Page-Specific Constellation Canvas & Timeline */
+    .mini-galaxy-banner {
+      position: relative;
+      height: 130px;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 1.75rem;
+      border: 1px solid var(--border-glow);
+      background: radial-gradient(circle at center, rgba(29, 78, 216, 0.45), rgba(3, 8, 24, 0.92));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .mini-galaxy-banner canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .banner-overlay-text {
+      position: relative;
+      z-index: 2;
+    }
+
+    .banner-overlay-text h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.35rem;
+      color: #ffffff;
+      text-shadow: 0 0 16px rgba(56, 189, 248, 0.75);
+    }
+
+    .banner-overlay-text p {
+      color: var(--cyan-glow);
+      font-size: 0.92rem;
+      margin-top: 0.25rem;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 1.85rem;
+      border-left: 2px solid rgba(56, 189, 248, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: rgba(8, 20, 50, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .timeline-item:hover {
+      transform: translateX(6px);
+      border-color: var(--cyan-glow);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -2.35rem;
+      top: 1.25rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #38bdf8;
+      border: 3px solid #040b1d;
+      box-shadow: 0 0 12px #38bdf8;
+    }
+
+    .timeline-item.highlight {
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.42), rgba(8, 20, 50, 0.9));
+      border-color: rgba(103, 232, 249, 0.55);
+    }
+
+    .timeline-period {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--cyan-glow);
+      background: rgba(14, 165, 233, 0.18);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .timeline-sub {
+      font-size: 0.92rem;
+      color: var(--text-body);
+      margin-top: 0.2rem;
+    }
+
+    /* Achievement Cards */
+    .award-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .award-card {
+      background: linear-gradient(145deg, rgba(14, 34, 82, 0.88), rgba(5, 13, 35, 0.94));
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 16px;
+      padding: 1.4rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .award-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.28);
+    }
+
+    .award-medal {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.5);
+    }
+
+    .award-badge {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--cyan-glow);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .award-name {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0.25rem 0;
+    }
+
+    .award-year {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* PAGE 3: Skills, Talents & Contact */
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .cosmic-chip {
+      background: rgba(10, 25, 62, 0.86);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: #ffffff;
+      transition: all 0.28s ease;
+    }
+
+    .cosmic-chip:hover {
+      background: rgba(29, 78, 216, 0.45);
+      border-color: var(--cyan-glow);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 22px rgba(56, 189, 248, 0.3);
+    }
+
+    .chip-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(103, 232, 249, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .contact-card {
+      text-decoration: none;
+      background: linear-gradient(135deg, rgba(16, 39, 92, 0.9), rgba(7, 17, 42, 0.95));
+      border: 1px solid rgba(103, 232, 249, 0.45);
+      border-radius: 16px;
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: #ffffff;
+      transition: all 0.3s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+      border-color: #ffffff;
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.45);
+    }
+
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0284c7, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
+    }
+
+    .contact-label {
+      font-size: 0.82rem;
+      color: var(--cyan-glow);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .contact-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      word-break: break-all;
+    }
+
+    /* Bottom Page Switcher */
+    .page-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .step-btn {
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #ffffff;
+      border: 1px solid var(--cyan-glow);
+      padding: 0.72rem 1.4rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.28s ease;
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
+    }
+
+    .step-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.65);
+    }
+
+    .site-footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 1.5rem 1rem 2.2rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      border-top: 1px solid rgba(56, 189, 248, 0.2);
+      background: rgba(2, 6, 20, 0.75);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Realistic Blue Galaxy Canvas -->
+  <canvas id="galaxy-canvas"></canvas>
+  <div class="nebula-layer"></div>
+  <div id="warp-overlay"></div>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-orb"></span>
+        <span>RIFKY.GALAXY</span>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Navigasi Halaman Profil">
+        <button class="nav-btn active" data-target="page-1" onclick="switchPage('page-1')">
+          <span>✦</span> 1. Profil & All About Me
+        </button>
+        <button class="nav-btn" data-target="page-2" onclick="switchPage('page-2')">
+          <span>🪐</span> 2. Pendidikan & Prestasi
+        </button>
+        <button class="nav-btn" data-target="page-3" onclick="switchPage('page-3')">
+          <span>☄️</span> 3. Minat, Bakat & Kontak
+        </button>
+      </nav>
+
+      <div class="galaxy-controls">
+        <button class="fx-btn" onclick="spawnMeteorShower()">☄️ Hujan Meteor</button>
+        <button class="fx-btn" id="warp-btn" onclick="toggleWarp()">🚀 Warp</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== PAGE 1 ==================== -->
+    <section id="page-1" class="page-section active">
+      <div class="cosmos-card">
+        <div class="hero-grid">
+          <div class="orbit-avatar-wrapper">
+            <div class="orbit-ring ring-1"><span class="orbit-planet"></span></div>
+            <div class="orbit-ring ring-2"></div>
+            <img src="rifky_profile.jpg" alt="Foto Profil Rifky Jonathan Tambuwun" class="profile-photo" />
+          </div>
+
+          <div>
+            <span class="hero-tag">✦ Personal Cosmic Profile</span>
+            <h1 class="hero-name">Rifky Jonathan Tambuwun</h1>
+            <div class="bio-pills">
+              <div class="bio-item">
+                <span>🌠</span>
+                <span><strong class="bio-label">Tempat, Tanggal Lahir:</strong> Tomohon, 04 September 2007</span>
+              </div>
+              <div class="bio-item">
+                <span>📍</span>
+                <span><strong class="bio-label">Domisili:</strong> Sonder, Kab. Minahasa, Sulawesi Utara</span>
+              </div>
+              <div class="bio-item">
+                <span>🎓</span>
+                <span><strong class="bio-label">Status Saat Ini:</strong> Mahasiswa S1 Manajemen — FEB Universitas Sam Ratulangi Manado</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cosmos-card">
+        <h2 class="section-title"><span class="badge-star">✦</span> All about me</h2>
+        <div class="about-prose">
+          <p>
+            Halo! Perkenalkan, saya <strong>Rifky Jonathan Tambuwun</strong>, lahir di Tomohon pada 04 September 2007. Sebagai anak muda yang tumbuh di Tanah Minahasa, saya selalu percaya bahwa masa muda adalah waktu terbaik untuk terus belajar, aktif bertumbuh, dan memberikan kontribusi positif bagi lingkungan sekitar. Perjalanan saya dalam dunia organisasi mulai terasah secara nyata saat dipercaya mengemban tugas sebagai <strong>Koordinator Bidang Pelayanan SMA Negeri 1 Tomohon masa bakti 2024–2025</strong>. Dari pengalaman di lingkungan sekolah tersebut, saya belajar banyak tentang kerja sama tim, kedisiplinan, serta bagaimana merancang kegiatan yang bermanfaat bagi sesama pelajar.
+          </p>
+          <p>
+            Langkah tersebut kemudian membawa saya bertumbuh ke ruang lingkup yang lebih luas di tingkat kota. Pada masa bakti 2025–2026, saya dipercaya menjabat sebagai <strong>Koordinator Bidang Pelayanan Umum dan Media Center Pelayanan Siswa Kristen Kota Tomohon</strong>, di mana saya banyak terlibat dalam koordinasi program pelayanan sekaligus pengelolaan informasi dan media komunikasi. Kepercayaan serta proses belajar yang terus berjalan akhirnya mengantarkan saya pada tanggung jawab yang lebih besar, yaitu mengemban amanah sebagai <strong>Wakil Ketua Pelayanan Siswa Kristen Kota Tomohon dari tahun 2026 hingga saat ini</strong>. Peran ini melatih saya untuk semakin sigap dalam memimpin, membangun komunikasi yang baik dengan banyak orang, dan memastikan setiap rencana berjalan dengan tertata.
+          </p>
+          <p>
+            Di samping kesibukan berorganisasi dan melayani, saya juga memiliki ketertarikan yang besar di bidang ilmu pengetahuan dan eksplorasi akademik. Rasa ingin tahu serta ketekunan dalam belajar membawa saya meraih <strong>Honorable Mention 1 (Peringkat 4) Olimpiade Sains Nasional Tingkat Kabupaten/Kota Bidang Biologi pada tahun 2023</strong>, dan kembali berprestasi dengan meraih <strong>Honorable Mention 2 (Peringkat 5) Olimpiade Sains Nasional Tingkat Kabupaten/Kota Bidang Astronomi pada tahun 2024</strong>. Bagi saya, perpaduan antara pengalaman organisasi, pengelolaan media center, dan ketertarikan pada dunia sains membentuk cara berpikir yang seimbang—menjadikan saya pribadi yang teliti terhadap detail, komunikatif, terbuka pada hal-hal baru, dan selalu antusias menghadapi setiap tantangan ke depan.
+          </p>
+        </div>
+      </div>
+
+      <div class="cosmos-card">
+        <h2 class="section-title"><span class="badge-star">✦</span> Ayat Pegangan Hidup</h2>
+        <div class="verse-grid">
+          <div class="verse-card">
+            <div class="verse-ref">📖 Kolose 3:23</div>
+            <p class="verse-text">
+              "Apapun juga yang kamu perbuat, perbuatlah dengan segenap hatimu seperti untuk Tuhan dan bukan untuk manusia."
+            </p>
+          </div>
+          <div class="verse-card">
+            <div class="verse-ref">📖 Amsal 3:5–6</div>
+            <p class="verse-text">
+              "Percayalah kepada TUHAN dengan segenap hatimu, dan janganlah bersandar kepada pengertianmu sendiri. Akuilah Dia dalam segala lakumu, maka Ia akan meluruskan jalanmu."
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer-nav">
+        <span></span>
+        <button class="step-btn" onclick="switchPage('page-2')">Lanjut ke Halaman 2: Pendidikan & Prestasi →</button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2 ==================== -->
+    <section id="page-2" class="page-section">
+      <div class="mini-galaxy-banner">
+        <canvas id="constellation-canvas"></canvas>
+        <div class="banner-overlay-text">
+          <h2>🪐 Konstelasi Perjalanan & Pencapaian</h2>
+          <p>Jejak Pendidikan, Pengabdian Organisasi, dan Eksplorasi Sains</p>
+        </div>
+      </div>
+
+      <div class="cosmos-card">
+        <h2 class="section-title"><span class="badge-star">✦</span> Riwayat Pendidikan</h2>
+        <div class="timeline">
+          <div class="timeline-item highlight">
+            <span class="timeline-period">Sekarang (Mahasiswa Aktif)</span>
+            <div class="timeline-title">Universitas Sam Ratulangi Manado</div>
+            <div class="timeline-sub">Fakultas Ekonomi dan Bisnis — Program Studi S1 Manajemen</div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-period">Pendidikan Menengah Atas</span>
+            <div class="timeline-title">SMA Negeri 1 Tomohon</div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-period">Pendidikan Menengah Pertama</span>
+            <div class="timeline-title">SMP Negeri 1 Sonder</div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-period">Pendidikan Dasar</span>
+            <div class="timeline-title">SD GMIM Sendangan Sonder</div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-period">Pendidikan Anak Usia Dini</span>
+            <div class="timeline-title">TK/PAUD GMIM Imanuel Sendangan Sonder</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cosmos-card">
+        <h2 class="section-title"><span class="badge-star">✦</span> Pengalaman Organisasi</h2>
+        <div class="timeline">
+          <div class="timeline-item highlight">
+            <span class="timeline-period">2026 – Sekarang</span>
+            <div class="timeline-title">Wakil Ketua Pelayanan Siswa Kristen Kota Tomohon</div>
+            <div class="timeline-sub">Memimpin koordinasi pelayanan tingkat kota, membangun komunikasi lintas pelajar, serta memastikan program kerja berjalan tertata.</div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-period">2025 – 2026</span>
+            <div class="timeline-title">Koordinator Bidang Pelayanan Umum & Media Center Pelayanan Siswa Kristen Kota Tomohon</div>
+            <div class="timeline-sub">Mengelola koordinasi program pelayanan umum, publikasi informasi, dan media komunikasi organisasi.</div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-period">2024 – 2025</span>
+            <div class="timeline-title">Koordinator Bidang Pelayanan SMA Negeri 1 Tomohon</div>
+            <div class="timeline-sub">Merancang dan mengoordinasikan kegiatan kerohanian serta pelayanan pelajar di lingkungan sekolah.</div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-period">2023 – 2024</span>
+            <div class="timeline-title">Anggota OSIS SMA Negeri 1 Tomohon</div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-period">2019 – 2020</span>
+            <div class="timeline-title">Anggota OSIS SMP Negeri 1 Sonder</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cosmos-card">
+        <h2 class="section-title"><span class="badge-star">✦</span> Prestasi Akademik</h2>
+        <div class="award-grid">
+          <div class="award-card">
+            <div class="award-medal">🧬</div>
+            <div>
+              <div class="award-badge">Honorable Mention 1</div>
+              <div class="award-name">Olimpiade Sains Nasional (OSN) Tingkat Kabupaten/Kota — Bidang Biologi</div>
+              <div class="award-year">Tahun 2023</div>
+            </div>
+          </div>
+          <div class="award-card">
+            <div class="award-medal">🔭</div>
+            <div>
+              <div class="award-badge">Honorable Mention 2</div>
+              <div class="award-name">Olimpiade Sains Nasional (OSN) Tingkat Kabupaten/Kota — Bidang Astronomi</div>
+              <div class="award-year">Tahun 2024</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer-nav">
+        <button class="step-btn" onclick="switchPage('page-1')">← Kembali ke Halaman 1</button>
+        <button class="step-btn" onclick="switchPage('page-3')">Lanjut ke Halaman 3: Minat, Bakat & Kontak →</button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3 ==================== -->
+    <section id="page-3" class="page-section">
+      <div class="mini-galaxy-banner">
+        <canvas id="vortex-canvas"></canvas>
+        <div class="banner-overlay-text">
+          <h2>🌌 Galaksi Kreativitas, Bakat & Koneksi</h2>
+          <p>Eksplorasi Potensi Diri, Seni, Teknologi, dan Kolaborasi</p>
+        </div>
+      </div>
+
+      <div class="cosmos-card">
+        <h2 class="section-title"><span class="badge-star">✦</span> Minat & Keahlian</h2>
+        <div class="chip-grid">
+          <div class="cosmic-chip">
+            <span class="chip-icon">🚀</span>
+            <span>Pengembangan Diri</span>
+          </div>
+          <div class="cosmic-chip">
+            <span class="chip-icon">🎨</span>
+            <span>Kreativitas</span>
+          </div>
+          <div class="cosmic-chip">
+            <span class="chip-icon">💻</span>
+            <span>Teknologi Digital</span>
+          </div>
+          <div class="cosmic-chip">
+            <span class="chip-icon">🤝</span>
+            <span>Komunikasi & Kolaborasi</span>
+          </div>
+          <div class="cosmic-chip">
+            <span class="chip-icon">🎙️</span>
+            <span>Public Speaking</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cosmos-card">
+        <h2 class="section-title"><span class="badge-star">✦</span> Minat & Bakat</h2>
+        <div class="chip-grid">
+          <div class="cosmic-chip">
+            <span class="chip-icon">🥁</span>
+            <span>Rebana</span>
+          </div>
+          <div class="cosmic-chip">
+            <span class="chip-icon">🚩</span>
+            <span>Banners</span>
+          </div>
+          <div class="cosmic-chip">
+            <span class="chip-icon">🎤</span>
+            <span>Menyanyi</span>
+          </div>
+          <div class="cosmic-chip">
+            <span class="chip-icon">🛰️</span>
+            <span>Bidang Teknologi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cosmos-card">
+        <h2 class="section-title"><span class="badge-star">✦</span> Hubungi Saya</h2>
+        <div class="contact-grid">
+          <a href="https://instagram.com/joonazxt." target="_blank" rel="noopener noreferrer" class="contact-card">
+            <div class="contact-icon">📸</div>
+            <div>
+              <div class="contact-label">Instagram</div>
+              <div class="contact-value">@joonazxt.</div>
+            </div>
+          </a>
+          <a href="mailto:rifkytambuwun@gmail.com" class="contact-card">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">rifkytambuwun@gmail.com</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="page-footer-nav">
+        <button class="step-btn" onclick="switchPage('page-2')">← Kembali ke Halaman 2</button>
+        <button class="step-btn" onclick="switchPage('page-1')">Kembali ke Halaman 1 ✦</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © 2026 Rifky Jonathan Tambuwun • Blue Galaxy Edition
+  </footer>
+
+  <script>
+    /* ==========================================================
+       1. REALISTIC 3D SPIRAL BLUE GALAXY + STARFIELD + METEORS
+       ========================================================== */
+    const canvas = document.getElementById('galaxy-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+    let warpMode = false;
+    let mouse = { x: width / 2, y: height / 2, active: false };
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      initGalaxy();
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
+    });
+
+    // Background deep stars
+    let bgStars = [];
+    // Spiral galaxy arms particles
+    let spiralParticles = [];
+    // Shooting stars / meteors
+    let meteors = [];
+
+    const bluePalette = [
+      '#ffffff',
+      '#e0f2fe',
+      '#bae6fd',
+      '#7dd3fc',
+      '#38bdf8',
+      '#0ea5e9',
+      '#3b82f6',
+      '#2563eb',
+      '#60a5fa'
+    ];
+
+    function initGalaxy() {
+      bgStars = [];
+      spiralParticles = [];
+
+      const starCount = Math.min(260, Math.floor((width * height) / 5500));
+      for (let i = 0; i < starCount; i++) {
+        bgStars.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          z: Math.random() * 2 + 0.4,
+          radius: Math.random() * 1.7 + 0.3,
+          alpha: Math.random() * 0.85 + 0.15,
+          twinkleSpeed: Math.random() * 0.03 + 0.008,
+          phase: Math.random() * Math.PI * 2,
+          color: bluePalette[Math.floor(Math.random() * bluePalette.length)]
+        });
+      }
+
+      // 4-Arm Logarithmic Spiral Galaxy
+      const arms = 4;
+      const particlesPerArm = 135;
+      const maxRadius = Math.min(width, height) * 0.62;
+
+      for (let a = 0; a < arms; a++) {
+        const armOffset = (a * Math.PI * 2) / arms;
+        for (let i = 0; i < particlesPerArm; i++) {
+          const progress = i / particlesPerArm;
+          const dist = Math.pow(progress, 0.85) * maxRadius;
+          const spiralAngle = armOffset + progress * 4.4 + (Math.random() - 0.5) * 0.55;
+          const spread = (1 - progress * 0.5) * 28 * (Math.random() - 0.5);
+
+          spiralParticles.push({
+            dist: dist + spread,
+            angle: spiralAngle,
+            speed: (0.0018 + (1 - progress) * 0.0028),
+            size: Math.random() * 2.1 + 0.6,
+            alpha: (1 - progress * 0.68) * (Math.random() * 0.65 + 0.25),
+            color: bluePalette[Math.floor(Math.random() * bluePalette.length)]
+          });
+        }
+      }
+    }
+
+    function spawnMeteor(customX, customY) {
+      const startX = customX !== undefined ? customX : Math.random() * width * 1.1;
+      const startY = customY !== undefined ? customY : Math.random() * height * 0.45;
+      const speed = Math.random() * 9 + 10;
+      const angle = Math.PI * 0.22 + (Math.random() - 0.5) * 0.12;
+      meteors.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        length: Math.random() * 110 + 75,
+        life: 1,
+        decay: Math.random() * 0.015 + 0.014
+      });
+    }
+
+    function spawnMeteorShower() {
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => spawnMeteor(), i * 160);
+      }
+    }
+
+    function toggleWarp() {
+      warpMode = !warpMode;
+      const btn = document.getElementById('warp-btn');
+      btn.classList.toggle('active', warpMode);
+      btn.textContent = warpMode ? '⚡ Warp Aktif' : '🚀 Warp';
+    }
+
+    let tick = 0;
+    function renderGalaxy() {
+      tick += 0.016;
+      ctx.fillStyle = warpMode ? 'rgba(2, 5, 16, 0.28)' : 'rgba(2, 5, 16, 0.72)';
+      ctx.fillRect(0, 0, width, height);
+
+      const cx = width * 0.5 + (mouse.active ? (mouse.x - width * 0.5) * 0.03 : 0);
+      const cy = height * 0.46 + (mouse.active ? (mouse.y - height * 0.5) * 0.03 : 0);
+
+      // Luminous Galactic Core Glow
+      const coreGrad = ctx.createRadialGradient(cx, cy, 2, cx, cy, Math.min(width, height) * 0.34);
+      coreGrad.addColorStop(0, 'rgba(224, 242, 254, 0.36)');
+      coreGrad.addColorStop(0.22, 'rgba(56, 189, 248, 0.22)');
+      coreGrad.addColorStop(0.55, 'rgba(29, 78, 216, 0.10)');
+      coreGrad.addColorStop(1, 'rgba(2, 5, 16, 0)');
+      ctx.fillStyle = coreGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, Math.min(width, height) * 0.34, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Render Background Twinkling Stars & Warp Streaks
+      for (let i = 0; i < bgStars.length; i++) {
+        const s = bgStars[i];
+        if (warpMode) {
+          const dx = s.x - cx;
+          const dy = s.y - cy;
+          s.x += dx * 0.045;
+          s.y += dy * 0.045;
+          if (s.x < 0 || s.x > width || s.y < 0 || s.y > height) {
+            s.x = cx + (Math.random() - 0.5) * 120;
+            s.y = cy + (Math.random() - 0.5) * 120;
+          }
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = s.radius;
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(s.x - dx * 0.08, s.y - dy * 0.08);
+          ctx.stroke();
+        } else {
+          s.y -= 0.08 * s.z;
+          if (s.y < 0) s.y = height;
+          const twinkle = 0.55 + 0.45 * Math.sin(tick * 3 + s.phase);
+          ctx.globalAlpha = s.alpha * twinkle;
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Interactive constellation line near cursor
+          if (mouse.active) {
+            const distMouse = Math.hypot(s.x - mouse.x, s.y - mouse.y);
+            if (distMouse < 130) {
+              ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - distMouse / 130) * 0.35})`;
+              ctx.lineWidth = 0.8;
+              ctx.beginPath();
+              ctx.moveTo(s.x, s.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      // Render Tilted 3D Spiral Galaxy Arms
+      const tilt = 0.58; // 3D inclination perspective
+      const rotationOffset = Math.sin(tick * 0.15) * 0.18;
+
+      for (let i = 0; i < spiralParticles.length; i++) {
+        const p = spiralParticles[i];
+        p.angle += p.speed * (warpMode ? 4.2 : 1);
+
+        const rawX = Math.cos(p.angle) * p.dist;
+        const rawY = Math.sin(p.angle) * p.dist * tilt;
+
+        // Rotate tilted plane slightly
+        const rx = rawX * Math.cos(rotationOffset) - rawY * Math.sin(rotationOffset);
+        const ry = rawX * Math.sin(rotationOffset) + rawY * Math.cos(rotationOffset);
+
+        const px = cx + rx;
+        const py = cy + ry;
+
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(px, py, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // Occasional automatic shooting stars
+      if (Math.random() < 0.014) {
+        spawnMeteor();
+      }
+
+      // Render Meteors
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i];
+        m.x += m.vx;
+        m.y += m.vy;
+        m.life -= m.decay;
+
+        if (m.life <= 0) {
+          meteors.splice(i, 1);
+          continue;
+        }
+
+        const tailX = m.x - (m.vx / 14) * m.length;
+        const tailY = m.y - (m.vy / 14) * m.length;
+
+        const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${m.life})`);
+        grad.addColorStop(0.3, `rgba(56, 189, 248, ${m.life * 0.85})`);
+        grad.addColorStop(1, 'rgba(29, 78, 216, 0)');
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.stroke();
+      }
+
+      requestAnimationFrame(renderGalaxy);
+    }
+
+    initGalaxy();
+    renderGalaxy();
+
+    /* ==========================================================
+       2. PAGE 2 MINI CONSTELLATION NETWORK ANIMATION
+       ========================================================== */
+    const constCanvas = document.getElementById('constellation-canvas');
+    const constCtx = constCanvas.getContext('2d');
+    let constNodes = [];
+
+    function initConstellation() {
+      if (!constCanvas) return;
+      constCanvas.width = constCanvas.offsetWidth || 900;
+      constCanvas.height = constCanvas.offsetHeight || 130;
+      constNodes = Array.from({ length: 28 }, () => ({
+        x: Math.random() * constCanvas.width,
+        y: Math.random() * constCanvas.height,
+        vx: (Math.random() - 0.5) * 0.75,
+        vy: (Math.random() - 0.5) * 0.75,
+        r: Math.random() * 2 + 1.2
+      }));
+    }
+
+    function animateConstellation() {
+      if (constCanvas && constCanvas.offsetParent !== null) {
+        if (constCanvas.width !== constCanvas.offsetWidth) initConstellation();
+        constCtx.clearRect(0, 0, constCanvas.width, constCanvas.height);
+
+        for (let i = 0; i < constNodes.length; i++) {
+          const n = constNodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > constCanvas.width) n.vx *= -1;
+          if (n.y < 0 || n.y > constCanvas.height) n.vy *= -1;
+
+          constCtx.fillStyle = '#7dd3fc';
+          constCtx.beginPath();
+          constCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          constCtx.fill();
+
+          for (let j = i + 1; j < constNodes.length; j++) {
+            const n2 = constNodes[j];
+            const d = Math.hypot(n.x - n2.x, n.y - n2.y);
+            if (d < 115) {
+              constCtx.strokeStyle = `rgba(56, 189, 248, ${(1 - d / 115) * 0.55})`;
+              constCtx.lineWidth = 1;
+              constCtx.beginPath();
+              constCtx.moveTo(n.x, n.y);
+              constCtx.lineTo(n2.x, n2.y);
+              constCtx.stroke();
+            }
+          }
+        }
+      }
+      requestAnimationFrame(animateConstellation);
+    }
+    initConstellation();
+    animateConstellation();
+
+    /* ==========================================================
+       3. PAGE 3 MINI GALACTIC VORTEX ANIMATION
+       ========================================================== */
+    const vortexCanvas = document.getElementById('vortex-canvas');
+    const vortexCtx = vortexCanvas.getContext('2d');
+    let vortexStars = [];
+
+    function initVortex() {
+      if (!vortexCanvas) return;
+      vortexCanvas.width = vortexCanvas.offsetWidth || 900;
+      vortexCanvas.height = vortexCanvas.offsetHeight || 130;
+      vortexStars = Array.from({ length: 75 }, () => ({
+        angle: Math.random() * Math.PI * 2,
+        radius: Math.random() * 240 + 12,
+        speed: Math.random() * 0.025 + 0.01,
+        size: Math.random() * 2.2 + 0.8
+      }));
+    }
+
+    function animateVortex() {
+      if (vortexCanvas && vortexCanvas.offsetParent !== null) {
+        if (vortexCanvas.width !== vortexCanvas.offsetWidth) initVortex();
+        vortexCtx.fillStyle = 'rgba(3, 9, 26, 0.25)';
+        vortexCtx.fillRect(0, 0, vortexCanvas.width, vortexCanvas.height);
+
+        const vx = vortexCanvas.width / 2;
+        const vy = vortexCanvas.height / 2;
+
+        vortexStars.forEach(s => {
+          s.angle += s.speed;
+          const x = vx + Math.cos(s.angle) * s.radius * 1.8;
+          const y = vy + Math.sin(s.angle) * s.radius * 0.36;
+          vortexCtx.fillStyle = '#67e8f9';
+          vortexCtx.beginPath();
+          vortexCtx.arc(x, y, s.size, 0, Math.PI * 2);
+          vortexCtx.fill();
+        });
+      }
+      requestAnimationFrame(animateVortex);
+    }
+    initVortex();
+    animateVortex();
+
+    /* ==========================================================
+       4. MULTI-PAGE NAVIGATION WITH COSMIC WARP TRANSITION
+       ========================================================== */
+    function switchPage(pageId) {
+      const overlay = document.getElementById('warp-overlay');
+      overlay.classList.add('active');
+      spawnMeteorShower();
+
+      setTimeout(() => {
+        document.querySelectorAll('.page-section').forEach(sec => {
+          sec.classList.remove('active');
+        });
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.target === pageId);
+        });
+
+        const target = document.getElementById(pageId);
+        if (target) target.classList.add('active');
+
+        if (pageId === 'page-2') initConstellation();
+        if (pageId === 'page-3') initVortex();
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 180);
+
+      setTimeout(() => {
+        overlay.classList.remove('active');
+      }, 420);
+    }
+  </script>
+</body>
+</html>
